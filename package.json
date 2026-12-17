@@ -1,0 +1,15 @@
+{
+  "name": "@ipafuse/certificate-expiry-checker",
+  "version": "0.1.0",
+  "description": "Check X.509 certificates (.cer/.crt/.pem/.der), the certificates inside a provisioning profile, or a P12 (.p12/.pfx) in the browser without uploading them.",
+  "type": "module",
+  "main": "dist/certificate-expiry-checker.js",
+  "files": ["dist", "src", "index.html", "README.md", "LICENSE", "SECURITY.md"],
+  "license": "MIT",
+  "homepage": "https://ipafuse.com/en/tools/certificate-expiry-checker",
+  "keywords": ["x509", "certificate", "p12", "pkcs12", "mobileprovision", "expiry"],
+  "dependencies": {
+    "asn1js": "^3.0.6",
+    "pkijs": "^3.4.0"
+  }
+}
