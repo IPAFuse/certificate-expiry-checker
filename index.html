@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data:">
+<title>Certificate Expiry Checker</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; color: #1d2433; }
+  label.drop { display: block; border: 2px dashed #9aa6bd; border-radius: 12px; padding: 2rem 1rem; text-align: center; cursor: pointer; }
+  label.drop.over { border-color: #2563eb; background: #eff4ff; }
+  input[type=file] { display: none; }
+  input[type=password] { font: inherit; padding: .5rem .6rem; border: 1px solid #c9d0dd; border-radius: 8px; }
+  table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+  th, td { text-align: left; padding: .4rem .5rem; border-bottom: 1px solid #e3e7ef; vertical-align: top; }
+  th { width: 40%; font-weight: 600; }
+  .muted { color: #5b6476; font-size: .9rem; }
+  .error { color: #b42318; }
+  .warn { color: #8a6d1a; }
+  .ok { color: #157a65; }
+  .expired { color: #b42318; font-weight: 600; }
+  .card { border: 1px solid #dfe4ee; border-radius: 10px; padding: .5rem 1rem; margin-top: 1rem; }
+  code { overflow-wrap: anywhere; }
+  h2 { font-size: 1.05rem; margin-top: 1.5rem; }
+</style>
+</head>
+<body>
+<h1>Certificate Expiry Checker</h1>
+<p>Read an X.509 certificate's subject, issuer, validity, key and SHA-256 fingerprint — from a raw certificate, a provisioning profile, or a P12 container. Everything runs in this page; the file is not uploaded and P12 passwords never leave it.</p>
+<label class="drop" id="drop">Choose a .cer / .crt / .pem / .der / .mobileprovision / .p12 file or drop it here<input id="file" type="file" accept=".cer,.crt,.pem,.der,.mobileprovision,.provisionprofile,.p12,.pfx,application/octet-stream"></label>
+<p class="muted">Network access is blocked for this page by its Content-Security-Policy (<code>connect-src 'none'</code>). Static view only: Apple chains are not verified online, and the result does not guarantee the certificate can sign or install anything.</p>
+<div id="passwordbox" hidden style="margin-top: 1rem;">
+  <label for="pw">P12 (PKCS#12) password</label><br>
+  <input id="pw" type="password" autocomplete="off" placeholder="Leave empty if the file has no password">
+  <button id="re" type="button">Re-check with this password</button>
+  <p class="muted">Only used in memory on this device. Never saved or sent.</p>
+</div>
+<div id="out" aria-live="polite"></div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
